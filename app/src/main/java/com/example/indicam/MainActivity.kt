@@ -2,11 +2,9 @@ package com.example.indicam
 
 import android.content.Intent
 import android.media.Image
-import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.provider.MediaStore
 import android.view.Menu
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.drawerlayout.widget.DrawerLayout
@@ -28,7 +26,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main1)
         val toolbar: Toolbar = findViewById(R.id.toolbar)
-        val data: Image?=null;
         setSupportActionBar(toolbar)
 
         val add: FloatingActionButton = findViewById(R.id.add)
@@ -48,34 +45,9 @@ class MainActivity : AppCompatActivity() {
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
-        val REQUEST_CODE = 200
-
-         fun openGalleryForImages() {
-
-            if (Build.VERSION.SDK_INT < 19) {
-                var intent = Intent()
-                intent.type = "image/*"
-                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-                intent.action = Intent.ACTION_GET_CONTENT
-                startActivityForResult(
-                    Intent.createChooser(intent, "Choose Pictures")
-                    , REQUEST_CODE
-                )
-            }
-            else { // For latest versions API LEVEL 19+
-                var intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-                intent.addCategory(Intent.CATEGORY_OPENABLE)
-                intent.type = "image/*"
-                startActivityForResult(intent, REQUEST_CODE);
-            }
-
-        }
 
 
-        add!! .setOnClickListener {
-            openGalleryForImages()
-        }
+
 
     }
 
