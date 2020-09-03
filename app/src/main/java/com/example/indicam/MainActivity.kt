@@ -46,78 +46,7 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
 
-        add!!.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null).show()
-        }
-
-        val intent = Intent()
-
-        intent.type = "image/*"
-        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-        intent.action = Intent.ACTION_GET_CONTENT
-        startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_IMAGE_MULTIPLE)
-
     }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        try {
-            // When an Image is picked
-            if (requestCode == PICK_IMAGE_MULTIPLE && resultCode == RESULT_OK && null != data) {
-                // Get the Image from data
-                val filePathColumn = arrayOf(MediaStore.Images.Media.DATA)
-                val imagesEncodedList = ArrayList<String>()
-                if (data.data != null) {
-                    val mImageUri: Uri? = data.data
-
-                    // Get the cursor
-                    val cursor: Cursor? = mImageUri?.let {
-                        contentResolver.query(
-                            it,
-                            filePathColumn, null, null, null
-                        )
-                    }
-                    // Move to first row
-                    cursor!!.moveToFirst()
-                    val columnIndex: Int = cursor.getColumnIndex(filePathColumn[0])
-                    var imageEncoded = cursor.getString(columnIndex)
-                    cursor.close()
-                } else {
-                    if (data.clipData != null) {
-                        val mClipData = data.clipData
-                        val mArrayUri: ArrayList<Uri> = ArrayList<Uri>()
-                        for (i in 0 until mClipData!!.itemCount) {
-                            val item = mClipData.getItemAt(i)
-                            val uri: Uri = item.uri
-                            mArrayUri.add(uri)
-                            // Get the cursor
-                            val cursor: Cursor? =
-                                contentResolver.query(uri, filePathColumn, null, null, null)
-                            // Move to first row
-                            cursor!!.moveToFirst()
-                            val columnIndex: Int = cursor!!.getColumnIndex(filePathColumn[0])
-                            var imageEncoded = cursor.getString(columnIndex)
-                            imagesEncodedList.add(imageEncoded)
-                            cursor.close()
-                        }
-                        Log.v("LOG_TAG", "Selected Images" + mArrayUri.size())
-                    }
-                }
-            } else {
-                Toast.makeText(
-                    this, "You haven't picked Image",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        } catch (e: Exception) {
-            Toast.makeText(this, "Something went wrong", Toast.LENGTH_LONG)
-                .show()
-        }
-        super.onActivityResult(requestCode, resultCode, data)
-    }
-
-
-
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
