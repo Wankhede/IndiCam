@@ -18,7 +18,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        btnadd.findViewById(R.id.add)
+        btnadd!!.findViewById(R.id.add)
 
 
 
